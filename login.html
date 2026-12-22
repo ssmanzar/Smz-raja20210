@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — PharmaCare Management System</title>
+    <link rel="stylesheet" href="fa/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #1e3a8a;
+            --navy-dark: #1a3277;
+            --blue: #2563eb;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --field: #f3f4f6;
+            --danger: #dc2626;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            background: linear-gradient(160deg, #2f62d8 0%, #2250c0 45%, #1e3a8a 100%);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .login-wrap { width: 100%; max-width: 440px; }
+
+        /* ---------- Header ---------- */
+        .login-head { text-align: center; color: #fff; margin-bottom: 22px; }
+        .login-head h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            line-height: 1.15;
+            color: #0f1f4d;
+        }
+        .login-head p { margin-top: 8px; font-size: 1rem; font-weight: 500; }
+        .secure-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: rgba(15, 31, 77, .55);
+            font-size: .88rem;
+            font-weight: 500;
+        }
+        .secure-badge .sep { width: 1px; height: 16px; background: rgba(255,255,255,.7); }
+        .secure-badge i { margin-right: 4px; }
+
+        /* ---------- Card ---------- */
+        .login-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 30px 34px 34px;
+            box-shadow: 0 20px 50px rgba(8, 20, 60, .35);
+        }
+        .login-card h2 {
+            text-align: center;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .login-card .sub {
+            text-align: center;
+            color: var(--muted);
+            font-size: .92rem;
+            margin: 6px 0 22px;
+        }
+
+        .error-box {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: .88rem;
+            margin-bottom: 16px;
+        }
+        .error-box.show { display: block; }
+
+        /* ---------- Fields ---------- */
+        .field { margin-bottom: 18px; }
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: .95rem;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+        .field label i { margin-right: 4px; }
+        .field label .req { color: var(--danger); }
+
+        .input-wrap { position: relative; }
+        .input-wrap > i.lead {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+            font-size: .95rem;
+            pointer-events: none;
+        }
+        .input-wrap input,
+        .field select {
+            width: 100%;
+            height: 46px;
+            border: 1.5px solid transparent;
+            border-radius: 10px;
+            background: var(--field);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--text);
+            padding: 0 44px 0 44px;
+            outline: none;
+            transition: border-color .2s, background .2s, box-shadow .2s;
+        }
+        .field select {
+            padding: 0 16px;
+            text-align: center;
+            text-align-last: center;
+            cursor: pointer;
+        }
+        .input-wrap input:focus,
+        .field select:focus {
+            background: #fff;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+        }
+        .toggle-pass {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #4b5563;
+            cursor: pointer;
+            width: 34px;
+            height: 34px;
+            font-size: 1rem;
+        }
+
+        /* ---------- Row ---------- */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 6px 0 20px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .remember { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+        .remember input { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; }
+        .forgot { color: var(--blue); font-weight: 500; text-decoration: none; font-size: .92rem; }
+        .forgot:hover { text-decoration: underline; }
+
+        /* ---------- Button ---------- */
+        .btn-login {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            background: var(--navy);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background .2s, transform .1s;
+        }
+        .btn-login:hover { background: var(--navy-dark); }
+        .btn-login:active { transform: scale(.99); }
+        .btn-login:disabled { opacity: .75; cursor: wait; }
+
+        .foot {
+            text-align: center;
+            color: rgba(255,255,255,.8);
+            font-size: .8rem;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 26px 22px 28px; }
+            .login-head h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrap">
+    <div class="login-head">
+        <h1>PharmaCare<br>Management System</h1>
+        <p>Pharmaceutical Sales &amp; Management System</p>
+        <div class="secure-badge">
+            <span><i class="fa-solid fa-shield-halved"></i>Secure Login</span>
+            <span class="sep"></span>
+            <span><i class="fa-solid fa-lock"></i>SSL Encrypted</span>
+        </div>
+    </div>
+
+    <div class="login-card">
+        <h2><i class="fa-solid fa-right-to-bracket"></i> User Login</h2>
+        <p class="sub">Please enter your credentials to access the system</p>
+
+        <div class="error-box" id="errorBox"></div>
+
+        <form id="loginForm" autocomplete="off" novalidate>
+            <div class="field">
+                <label for="username"><i class="fa-solid fa-user"></i>Username <span class="req">*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user lead"></i>
+                    <input type="text" id="username" placeholder="Enter username" autocomplete="username">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password"><i class="fa-solid fa-lock"></i>Password <span class="req">*</span></label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock lead"></i>
+                    <input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
+                    <button type="button" class="toggle-pass" id="togglePass" aria-label="Show or hide password">
+                        <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="role"><i class="fa-solid fa-user-gear"></i>Role <span class="req">*</span></label>
+                <select id="role"></select>
+            </div>
+
+            <div class="row">
+                <label class="remember"><input type="checkbox" id="remember" checked> Remember Me</label>
+                <a href="#" class="forgot" id="forgotLink">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </button>
+        </form>
+    </div>
+
+    <div class="foot">&copy; PharmaCare ERP — All rights reserved</div>
+</div>
+
+<script src="supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script>
+    var APP_PAGE = 'index.html';
+    var $ = function (id) { return document.getElementById(id); };
+    var errorBox = $('errorBox');
+
+    // Role dropdown (Super Admin by default)
+    $('role').innerHTML = '<option value="">-- Select Role --</option>' +
+        PCAuth.ROLES.map(function (r) { return '<option' + (r === 'Super Admin' ? ' selected' : '') + '>' + r + '</option>'; }).join('');
+
+    // Pehle se logged in? seedha app
+    if (PCAuth.currentUser()) location.replace(APP_PAGE);
+
+    function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add('show');
+    }
+
+    $('togglePass').addEventListener('click', function () {
+        var p = $('password');
+        var show = p.type === 'password';
+        p.type = show ? 'text' : 'password';
+        $('eyeIcon').className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    });
+
+    $('forgotLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        showError('Please contact your Super Admin to reset your password.');
+    });
+
+    $('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorBox.classList.remove('show');
+
+        var username = $('username').value.trim();
+        var password = $('password').value;
+        var role = $('role').value;
+
+        if (!username || !password) { showError('Username and password are required.'); return; }
+        if (!role) { showError('Please select your role.'); return; }
+
+        var btn = $('loginBtn');
+        var btnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+
+        var attempt = PCAuth.cloudEnabled
+            ? PCAuth.cloudLogin(username, password, role)
+            : Promise.resolve(PCAuth.login(username, password, role));
+
+        attempt.then(function (res) {
+            if (!res.ok) {
+                btn.disabled = false;
+                btn.innerHTML = btnHtml;
+                showError(res.error);
+                return;
+            }
+            // Remember Me ON -> browser band hone ke baad bhi login rahe, OFF -> sirf is session tak
+            PCAuth.setSession(res.user, $('remember').checked);
+            setTimeout(function () { location.replace(APP_PAGE); }, 200);
+        });
+    });
+</script>
+</body>
+</html>
